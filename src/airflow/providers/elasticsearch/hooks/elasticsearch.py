@@ -270,5 +270,5 @@ class ElasticsearchPythonHook(BaseHook):
         :returns: dict: The response 'hits' object from OpenSearch
         """
         es_client = self.get_conn
-        result = es_client.search(index=index, body=query)
+        result = es_client.search(index=index, **query)
         return result["hits"]
